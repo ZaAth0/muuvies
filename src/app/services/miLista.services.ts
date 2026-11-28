@@ -23,8 +23,12 @@ export class MiListaService {
   peliculas$ = this.peliculasSubject.asObservable();
 
   private leerGuardadas(): Pelicula[] {
+    try {
     const datos = localStorage.getItem(this.clave);
     return datos ? JSON.parse(datos) : [];
+  } catch {
+    return [];
+  }
   }
 
   obtenerPeliculas(): Pelicula[] { return this.peliculasSubject.value; }
