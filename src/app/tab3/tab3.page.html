@@ -13,6 +13,8 @@
     <h1>Mi Lista</h1>
     <p>Acá encontrarás las películas que guardaste.</p>
   </div>
+   @if (peliculas$ | async; as peliculasGuardadas) {
+  <p>{{ peliculasGuardadas.length }}</p>
 
   @if (peliculasGuardadas.length > 0) {
     <ion-grid>
@@ -61,5 +63,5 @@
       <p>Agregá películas desde el catálogo para encontrarlas acá.</p>
     </div>
   }
-
+  }
 </ion-content>
