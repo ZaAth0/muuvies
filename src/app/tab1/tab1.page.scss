@@ -106,3 +106,19 @@ ion-toolbar {
   padding: 25px;
   color: #b58e96;
 }
+
+.mensaje-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  text-align: center;
+  color: #8a6b73;
+}
+
+.mensaje-estado ion-spinner {
+  width: 32px;
+  height: 32px;
+  color: #d87991;
+}

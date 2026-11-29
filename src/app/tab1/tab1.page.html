@@ -14,6 +14,20 @@
    <div class="seccion-titulo">
     <h2>Encuentra tu próxima favorita</h2>
    </div>
+   @if (cargando && peliculas.length === 0) {
+  <div class="mensaje-estado">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando</p>
+  </div>
+    }
+    @if (errorCarga) {
+      <div class="mensaje-estado">
+        <p>No se pudieron cargar las peliculas</p>
+        <ion-button (click)="cargarPeliculas()">
+          Volver a intentar
+        </ion-button>
+      </div>
+    }
 
    <!--grilla de catalogos-->
    <ion-grid>
@@ -54,7 +68,7 @@
       }
     </ion-row>
    </ion-grid>
-   @if(peliculas.length === 0 && !cargando){
+   @if(peliculas.length === 0 && !cargando && !errorCarga){
     <div class="mensaje-vacio"><p>Ups! No encontramos peliculas que coincidan con tu búsqueda.</p></div>
    }
    

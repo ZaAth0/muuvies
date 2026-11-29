@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, IonButton } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, IonButton, IonSpinner} from '@ionic/angular';
 
 import { MuuviesService } from '../services/muuvies.service';
 import { MiListaService } from '../services/miLista.services';
@@ -9,7 +9,7 @@ import { MiListaService } from '../services/miLista.services';
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, DecimalPipe, IonButton],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, DecimalPipe, IonButton, IonSpinner],
 })
 export class Tab1Page implements OnInit {
 
@@ -18,6 +18,7 @@ export class Tab1Page implements OnInit {
   busqueda: string = '';
   cargando: boolean = false;
   hayMasPeliculas: boolean = true;
+  errorCarga: boolean = false;
 
   private idPeticion = 0; //para ignorar respuestas viejas
 
@@ -46,6 +47,7 @@ export class Tab1Page implements OnInit {
     }
 
     this.cargando = true;
+    this.errorCarga = false;
     const id = this.idPeticion;
 
     const peticion$ = this.busqueda
@@ -60,7 +62,8 @@ export class Tab1Page implements OnInit {
       this.cargando = false;
       event?.target.complete();
       this.changeDetectorRef.detectChanges(); //actualiza la vista después de recibir la respuesta
-    },error: (error) => { console.error('Error al cargar las películas:', error); this.cargando = false; event?.target.complete(); this.changeDetectorRef.detectChanges(); }});
+    },error: (error) => { console.error('Error al cargar las películas:', error); 
+      this.cargando = false; this.errorCarga = true; event?.target.complete(); this.changeDetectorRef.detectChanges(); }});
   }
 
   //buscar por nombre

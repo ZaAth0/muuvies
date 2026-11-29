@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { environment } from "../../environments/environment";
 
 export interface Genero { id: number; name: string; }
 interface ResGeneros { genres: Genero[]; }
@@ -11,8 +12,9 @@ interface ResGeneros { genres: Genero[]; }
 export class MuuviesService {
 
     //se define la url de la api
-    private apiUrl = 'https://api.themoviedb.org/3';
-    private apiToken = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzNGZiNzY1NDI0ODM2NGI2ZmE1MWE4NTg5MDA0MzIyMCIsIm5iZiI6MTc0NzQ5NzE2OC4wNzcsInN1YiI6IjY4MjhiMGQwMTdmNGI5Y2ZjOGRiMjI5YSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.LmCRP_7QXbNiRn0ZTdI-fVp_WnXq_AQWPuI9v_1Odfw';
+    private apiUrl = environment.apiUrl;
+    private apiToken = environment.apiToken;
+
 
     constructor(private http: HttpClient) {}
 
