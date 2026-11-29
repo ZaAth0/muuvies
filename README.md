@@ -52,15 +52,15 @@ La aplicación utiliza la API de [The Movie Database (TMDB)](https://www.themovi
 
 ### Catálogo
 
-![Catálogo de Muuvies](capturas/inicio.png)
+![Catálogo de Muuvies](src/capturas/inicio.png)
 
 ### Géneros
 
-![Géneros de Muuvies](capturas/generos.png)
+![Géneros de Muuvies](src/capturas/generos.png)
 
 ### Mi Lista
 
-![Mi Lista de Muuvies](capturas/guardados.png)
+![Mi Lista de Muuvies](src/capturas/guardados.png)
 
 
 ## Proyecto académico
