@@ -34,7 +34,7 @@
     <ion-row>
       @for(pelicula of peliculas; track pelicula.id){
         <ion-col size="6" size-md="4" size-lg="3">
-          <ion-card class="pelicula-card">
+          <ion-card class="pelicula-card" (click)="detalle(pelicula)">
 
             @if (pelicula.poster_path) {
               <ion-img
@@ -58,7 +58,7 @@
               <ion-button
                 size="small"
                 fill="clear"
-                (click)="agregarAMiLista(pelicula)">
+                (click)="agregarAMiLista(pelicula); $event.stopPropagation()">
                 + Mi lista
               </ion-button>
             }
@@ -76,4 +76,41 @@
     <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Cargando más películas...">
     </ion-infinite-scroll-content>
     </ion-infinite-scroll>
+    <ion-modal [isOpen]="mostrarDetalle" (didDismiss)="cerrarDetalle()">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Detalles</ion-title>
+            <ion-button slot="end" fill="clear" (click)="cerrarDetalle()">
+              Cerrar
+            </ion-button>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="muuvies-content">
+          @if (peliculaSeleccionada) {
+            <div class="detalle-pelicula">
+              @if (peliculaSeleccionada.poster_path) {
+                <img
+                  [src]="imagenUrl + peliculaSeleccionada.poster_path"
+                  [alt]="peliculaSeleccionada.title">
+              }
+              <h2>{{peliculaSeleccionada.title }}</h2>
+              <p>{{peliculaSeleccionada.vote_average | number:'1.1-1'}}</p>
+              <p>Estreno: {{ peliculaSeleccionada.release_date || 'Sin fecha' }}</p>
+              <h3>Sinopsis</h3>
+              <p>{{ peliculaSeleccionada.overview || 'No hay descripción disponible.' }}</p>
+              @if (estaEnMiLista(peliculaSeleccionada.id)) {
+                <ion-button expand="block" fill="outline" disabled>
+                  En mi lista
+                </ion-button>
+              } @else {
+                <ion-button expand="block" (click)="agregarAMiLista(peliculaSeleccionada)">
+                  + Mi Lista
+                </ion-button>
+              }
+            </div>
+          }
+        </ion-content>
+      </ng-template>
+    </ion-modal>
 </ion-content>

@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef} from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, IonButton, IonSpinner} from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, IonButton, IonSpinner, IonModal} from '@ionic/angular';
 
 import { MuuviesService } from '../services/muuvies.service';
 import { MiListaService } from '../services/miLista.services';
@@ -9,7 +9,7 @@ import { MiListaService } from '../services/miLista.services';
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, DecimalPipe, IonButton, IonSpinner],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonSearchbar, IonGrid, IonRow, IonCol, IonCard, IonImg, IonCardContent, IonInfiniteScroll, IonInfiniteScrollContent, DecimalPipe, IonButton, IonSpinner, IonModal],
 })
 export class Tab1Page implements OnInit {
 
@@ -24,6 +24,8 @@ export class Tab1Page implements OnInit {
 
   //url para los posters de las peliculas
   imagenUrl = 'https://image.tmdb.org/t/p/w500';
+  peliculaSeleccionada: any = null;
+  mostrarDetalle: boolean = false;
 
   constructor(private muuviesService: MuuviesService, 
     private miListaService: MiListaService,
@@ -94,6 +96,15 @@ export class Tab1Page implements OnInit {
 
   estaEnMiLista(id: number): boolean {
     return this.miListaService.estaGuardada(id);
+  }
+
+  detalle(pelicula: any) {
+  this.peliculaSeleccionada = pelicula;
+  this.mostrarDetalle = true;
+  }
+
+  cerrarDetalle() {
+    this.mostrarDetalle = false;
   }
 
  }

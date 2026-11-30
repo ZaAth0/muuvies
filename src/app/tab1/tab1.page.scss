@@ -122,3 +122,30 @@ ion-toolbar {
   height: 32px;
   color: #d87991;
 }
+
+.detalle-pelicula {
+  padding: 20px;
+  text-align: center;
+}
+
+.detalle-pelicula img {
+  width: 65%;
+  max-width: 240px;
+  border-radius: 13px;
+}
+
+.detalle-pelicula h2 {
+  color: #382b2e;
+  font-weight: 800;
+}
+
+.detalle-pelicula p {
+  color: #8a6b73;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.detalle-pelicula h3 {
+  color: #382b2e;
+  text-align: left;
+}
