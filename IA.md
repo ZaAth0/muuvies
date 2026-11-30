@@ -49,3 +49,12 @@ La inteligencia artificial brindó asistencia durante el desarrollo y revisión 
 ## 4. Revisión y adaptación de las respuestas
 
 Las sugerencias proporcionadas por las herramientas de inteligencia artificial fueron utilizadas como orientación y no se incorporaron directamente sin revisión.
+Durante el desarrollo se realizaron ajustes en el código para adaptarlo a la estructura del proyecto y solucionar los problemas encontrados. Entre ellos:
+
+- Corrección de problemas relacionados con la visualización de películas.
+- Revisión del manejo de identificadores en los bucles de Angular.
+- Ajustes en la actualización de la vista después de recibir datos de la API.
+- Incorporación y revisión de indicadores de carga y mensajes de error.
+- Adaptación de las consultas a TMDB mediante las variables de entorno.
+
+Finalmente, se realizaron pruebas de funcionamiento para verificar que las modificaciones no afectaran las demás funcionalidades de la aplicación.
